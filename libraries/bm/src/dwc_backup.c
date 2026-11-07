@@ -60,7 +60,11 @@ enum NvramCommState{
 
 #ifdef SDK_PORT
 static FILE * s_SIM_dwcbackup_fptr = NULL;
+#ifdef SDK_BUILD_PROSPERO
+static const char * s_SIM_DWCBACKUP_FILEPATH = "/app0/firmware.bin";
+#else
 static const char * s_SIM_DWCBACKUP_FILEPATH = "firmware.bin";
+#endif
 #endif
 
 BOOL DWCi_BM_GetApInfo(DWCMemPage* buf)
