@@ -55,7 +55,7 @@ add_project_arguments(c_args,
 else
 add_project_arguments(c_args,
     language: 'c',
-    native: true
+    native: (build_target == 'linux' or build_target == 'win64')
 )
 endif
 
@@ -111,7 +111,7 @@ add_project_arguments(nitrodwc_args,
 else
 add_project_arguments(nitrodwc_args,
     language: 'c',
-    native: true
+    native: (build_target == 'linux' or build_target == 'win64')
 )
 endif
 
