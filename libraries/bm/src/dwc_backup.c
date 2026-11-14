@@ -22,7 +22,7 @@ typedef struct  tagMEMSWI {
 static u8   Work[32]  ATTRIBUTE_ALIGN(32);
                         
 static u32  Address;
-#ifdef SDK_BUILD_NX
+#if defined(SDK_BUILD_NX) || defined(SDK_BUILD_OUNCE)
 static vu8  DwcBackupResult;
 #else
 static vu8  Result;
@@ -509,7 +509,7 @@ static void cbNvram(PXIFifoTag tag, u32 data, BOOL err)
 
 	com = (data & 0x7F00) >> 8;
 	if (com != Comm)  goto  _error;
-	#ifdef SDK_BUILD_NX
+	#if defined(SDK_BUILD_NX) || defined(SDK_BUILD_OUNCE)
 	DwcBackupResult = RES_SUCCESS;
 	#else
 	Result = RES_SUCCESS;
@@ -517,7 +517,7 @@ static void cbNvram(PXIFifoTag tag, u32 data, BOOL err)
 	return;
 
 _error :
-	#ifdef SDK_BUILD_NX
+	#if defined(SDK_BUILD_NX) || defined(SDK_BUILD_OUNCE)
 	DwcBackupResult = RES_SUCCESS;
 	#else
 	Result = RES_FAILURE;

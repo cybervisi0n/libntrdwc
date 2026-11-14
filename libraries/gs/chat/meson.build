@@ -1,7 +1,7 @@
 libdwcgschat = library('dwcgschat',
     dependencies: [nitrosdk_dep, nitrosystem_dep, nitrowifi_dep],
     include_directories: nitrodwc_includes,
-    pic: build_target == 'nx',
+    pic: (build_target == 'nx' or build_target == 'ounce'),
     sources: files(
         'chatCallbacks.c',
         'chatChannel.c',
