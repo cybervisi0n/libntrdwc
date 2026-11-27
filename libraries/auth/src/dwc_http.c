@@ -282,7 +282,6 @@ undefined4 DWCi_Http_CheckHeaderReceived(DWCHttp * aHttp)
   } else {
     pcVar2 = strstr((char *)puVar7,"\x0d\x0a\x0d\x0a");
     OS_LockMutex(&aHttp->content_len_mutex);
-    *(int *)(aHttp + 0x1a34) = *(int *)(aHttp + 0x1a0c) - (int)(pcVar2 + 4);
     aHttp->receivedbody_len = (u64)(aHttp->rep.write_index) - ((u64)pcVar2) + 4;
     OS_UnlockMutex(&aHttp->content_len_mutex);
     pcVar2 = strstr((char *)puVar7, "Content-Length: ");
