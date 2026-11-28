@@ -8,7 +8,11 @@
 #include <base/dwc_report.h>
 
 #if !defined(SDK_FINALROM) || defined(SDK_PORT)
-    static u32 sReportLevel;
+    static u32 sReportLevel
+    #ifdef SDK_PORT
+    = 0xFFFFFFFF
+    #endif
+    ;
 
 #ifdef GSI_COMMON_DEBUG
     static void DWCs_GsDebugCallback (GSIDebugCategory theCat, GSIDebugType theType,
@@ -41,7 +45,9 @@ void DWC_SetReportLevel (u32 level)
 
 void DWC_Printf (u32 level, const char * fmt, ...)
 {
+    #ifdef SDK_BUILD_ARM
     if (level & sReportLevel) {
+    #endif
         va_list vlist;
 
         switch (level) {
@@ -71,6 +77,8 @@ void DWC_Printf (u32 level, const char * fmt, ...)
         va_start(vlist, fmt);
         OS_TVPrintf(fmt, vlist);
         va_end(vlist);
+    #ifdef SDK_BUILD_ARM
     }
+    #endif
 }
 #endif
