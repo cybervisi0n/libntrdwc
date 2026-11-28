@@ -7,7 +7,7 @@
 
 #include <base/dwc_report.h>
 
-#ifndef SDK_FINALROM
+#if !defined(SDK_FINALROM) || defined(SDK_PORT)
     static u32 sReportLevel;
 
 #ifdef GSI_COMMON_DEBUG

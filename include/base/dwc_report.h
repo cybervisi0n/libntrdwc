@@ -31,7 +31,7 @@ enum {
     DWC_REPORTFLAG_ALL         = 0xffffffff
 };
 
-#ifndef SDK_FINALROM
+#if !defined(SDK_FINALROM) || defined(SDK_PORT)
     void DWC_SetReportLevel(u32 level);
     void DWC_Printf(u32 level, const char * fmt, ...);
 #else
