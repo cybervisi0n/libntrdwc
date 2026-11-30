@@ -35,51 +35,6 @@ typedef struct tagDWCApInfo DWCBmApInfo;
 
 typedef struct tagACFL ACFL;
 
-typedef struct Elf32_Rela Elf32_Rela, *PElf32_Rela;
-
-struct Elf32_Rela {
-    dword r_offset; // location to apply the relocation action
-    dword r_info; // the symbol table index and the type of relocation
-    dword r_addend; // a constant addend used to compute the relocatable field value
-};
-
-typedef struct Elf32_Sym Elf32_Sym, *PElf32_Sym;
-
-struct Elf32_Sym {
-    dword st_name;
-    dword st_value;
-    dword st_size;
-    byte st_info;
-    byte st_other;
-    word st_shndx;
-};
-
-typedef struct Elf32_Ehdr Elf32_Ehdr, *PElf32_Ehdr;
-
-struct Elf32_Ehdr {
-    byte e_ident_magic_num;
-    char e_ident_magic_str[3];
-    byte e_ident_class;
-    byte e_ident_data;
-    byte e_ident_version;
-    byte e_ident_osabi;
-    byte e_ident_abiversion;
-    byte e_ident_pad[7];
-    word e_type;
-    word e_machine;
-    dword e_version;
-    dword e_entry;
-    dword e_phoff;
-    dword e_shoff;
-    dword e_flags;
-    word e_ehsize;
-    word e_phentsize;
-    word e_phnum;
-    word e_shentsize;
-    word e_shnum;
-    word e_shstrndx;
-};
-
 static int AddList(int param_1,WMBssDesc * aBssDesc,undefined4 param_3,tagACWORK * aAcWork);
 static uint CompareList(WMBssDesc * aBssDesc,uint aSearchListNum,tagACSL* aSearchList);
 static uint CompareListDiff(WMBssDesc * aBssDesc,int param_2);
