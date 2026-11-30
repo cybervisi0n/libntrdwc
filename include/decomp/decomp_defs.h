@@ -45,7 +45,9 @@ typedef unsigned long long unsigned_long_long;
 
 typedef int BOOL;
 
+#ifndef SDK_BUILD_ORBIS
 typedef ushort wctype_t;
+#endif
 
 typedef struct tagACHOLD tagACHOLD, *PtagACHOLD;
 

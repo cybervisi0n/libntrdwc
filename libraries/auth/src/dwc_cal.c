@@ -9,7 +9,7 @@
 #include "auth/dwc_netcheck.h"
 #include "decomp/decomp_defs.h"
 
-#ifdef SDK_BUILD_LINUX
+#if defined(SDK_BUILD_LINUX) || defined(SDK_BUILD_ORBIS)
 #include <wchar.h>
 #endif
 
