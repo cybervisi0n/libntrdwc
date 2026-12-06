@@ -229,7 +229,13 @@ int DWCi_Svl_ParseHttp(void)
             uVar2 = 0;
           } else if (iVar1 < 100) {
             DWC_Http_GetBase64DecodedResult(myHttp, "svchost", intwork->result->svlhost, 0x40);
+#ifdef SDK_PORT
+            if (DWC_Http_GetBase64DecodedResult(myHttp, "servicetoken", intwork->result->svltoken, 301) == 0) {
+              DWC_Http_GetBase64DecodedResult(myHttp, "token", intwork->result->svltoken, 301);
+            }
+#else
             DWC_Http_GetBase64DecodedResult(myHttp, "servicetoken", intwork->result->svltoken, 300);
+#endif
             DWC_Http_GetBase64DecodedResult(myHttp, "statusdata", local_18, 1);
             if (local_18[0] == 'Y') {
               intwork->result->status = 1;

@@ -120,7 +120,11 @@ static void DWCi_SVLTokenWaitThread (void * arg)
                 return;
             }
 
+#ifdef SDK_PORT
+            OS_SNPrintf(url, SVLHOSTNAMEMAX + 1, "http://%s/download", dwcndcnt->svlresult.svlhost);
+#else
             OS_SNPrintf(url, SVLHOSTNAMEMAX + 1, "https://%s/download", dwcndcnt->svlresult.svlhost);
+#endif
 
             if (DWC_Auth_Base64Encode(dwcndcnt->svlresult.svltoken, strlen(dwcndcnt->svlresult.svltoken), token, TOKEN_LENGTH) < 0) {
                 DWC_Printf(DWC_REPORTFLAG_ERROR, "DWCi_SVLTokenWaitThread: Can't encode SVL token.\n");
