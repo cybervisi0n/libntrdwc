@@ -31,7 +31,7 @@
 extern "C" {
 #endif
 
-#if !defined(_NITRO)
+#if !defined(_NITRO) || defined(SDK_PORT)
 
 /* Constants for MD5Transform routine.
  */
