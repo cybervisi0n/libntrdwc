@@ -35,15 +35,12 @@ static BOOL setAttr(int param_1, char *param_2)
       return 0;
     }
     iVar1 = DWCi_Ndi_encodeBASE64((DWCi_Ndi_dlattr)[param_1],param_2,iVar1);
-    *(u8 *)((&DWCi_Ndi_dlattr)[param_1] + iVar1) = 0;
-  }
 #ifdef SDK_PORT
-  else 
-  {
-
-    (DWCi_Ndi_dlattr)[param_1] = param_2;
-  }
+    (DWCi_Ndi_dlattr)[param_1][iVar1] = 0;
+#else
+    *(u8 *)((&DWCi_Ndi_dlattr)[param_1] + iVar1) = 0;
 #endif
+  }
   return 1;
 }
 

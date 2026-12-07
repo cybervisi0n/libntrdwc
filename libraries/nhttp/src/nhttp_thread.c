@@ -1085,7 +1085,7 @@ LAB_00012abc:
       //NHTTPi_DBGOUT_ARG("NHTTP: [%d] request was canceled\n",local_4c);
     }
     #ifdef SDK_PORT
-    if (((local_60 == 0 || (myError != NHTTP_ERROR_NONE))))
+    if (-1 < s)
     #else
     if ((-1 < s) && ((local_60 == 0 || (myError != NHTTP_ERROR_NONE))))
     #endif

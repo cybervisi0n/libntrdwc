@@ -36,10 +36,18 @@ void DWCi_Ndi_getMacAddress(char *aMacAddr)
   u8 local_30 [24];
   
   OS_GetMacAddress(local_30);
+#ifdef SDK_PORT
+  for (iVar1 = 0; iVar1 < 6; iVar1 = iVar1 + 1) {
+    OS_SNPrintf((char *)(local_30 + iVar1 * 2 + 6), 3, "%02x", local_30[iVar1]);
+  }
+  iVar1 = DWCi_Ndi_encodeBASE64(aMacAddr, (char *)(local_30 + 6), 0xc);
+  aMacAddr[iVar1] = '\0';
+#else
   for (iVar1 = 0; iVar1 < 6; iVar1 = iVar1 + 1) {
     //DWCi_Ndi_hexToStrFigure(local_30 + iVar1 * 2 + 6,local_30[iVar1],2);
   }
   DWCi_Ndi_encodeBASE64(aMacAddr, local_30 + 6,0xc);
+#endif
   return;
 }
 

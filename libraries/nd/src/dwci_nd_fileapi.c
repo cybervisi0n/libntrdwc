@@ -1,6 +1,9 @@
 #include <nitro.h>
 #include <dwc.h>
 #include <nd/DWCi_Nd.h>
+#ifdef SDK_PORT
+#include <bm/util_wifiidtool.h>
+#endif
 
 #include "decomp/decomp_defs.h"
 #include "nhttp/NHTTP.h"
@@ -206,7 +209,22 @@ static int setupHttp(tagDWCi_Ndi_HTTPREQ **param_1,NHTTPReq **param_2,char *post
 
   BVar2 = 1;
   
+#ifdef SDK_PORT
+  {
+    int lenEncoded;
+    DWCAuthWiFiId wifiId;
+    char uidStr[16];
+    lenEncoded = DWCi_Ndi_encodeBASE64(rhgamecode, (char *)(HW_ROM_HEADER_BUF + 0xc), 4);
+    rhgamecode[lenEncoded] = '\0';
+    DWC_Auth_GetId(&wifiId);
+    OS_SNPrintf(uidStr, sizeof(uidStr), "%013llu", (unsigned long long)wifiId.uId);
+    lenEncoded = DWCi_Ndi_encodeBASE64(userid, uidStr, 13);
+    userid[lenEncoded] = '\0';
+    iVar1 = 1;
+  }
+#else
   //iVar1 = DWCi_Ndi_getDSdesc(rhgamecode,userid);
+#endif
   if (iVar1 == 0) {
     DWCi_Ndi_error = 8;
     iVar1 = 0;
@@ -243,6 +261,17 @@ static int setupHttp(tagDWCi_Ndi_HTTPREQ **param_1,NHTTPReq **param_2,char *post
                  ((BVar2 = NHTTP_AddPostDataAscii(req, "userid",userid), BVar2 == 0 ||
                   (BVar2 = NHTTP_AddPostDataAscii(req, "macadr",DWCi_Ndi_macaddr), BVar2 == 0)))))) ||
                (BVar2 = NHTTP_AddPostDataAscii(req, "action",postAction), BVar2 == 0)) ||
+#ifdef SDK_PORT
+              (((DWCi_Ndi_dlattr[0] != NULL &&
+                (BVar2 = NHTTP_AddPostDataAscii(req, "attr1", DWCi_Ndi_dlattr[0]), BVar2 == 0)) ||
+               ((DWCi_Ndi_dlattr[1] != NULL &&
+                (BVar2 = NHTTP_AddPostDataAscii(req, "attr2", DWCi_Ndi_dlattr[1]), BVar2 == 0))))))
+             || (((DWCi_Ndi_dlattr[2] != NULL &&
+                  (BVar2 = NHTTP_AddPostDataAscii(req, "attr3", DWCi_Ndi_dlattr[2]), BVar2 == 0)) ||
+                 ((DWCi_Ndi_isExistApinfo != 0 &&
+                  (BVar2 = NHTTP_AddPostDataAscii(req, "apinfo", DWCi_Ndi_strApinfo),
+                  BVar2 == 0)))))) {
+#else
               (((DWCi_Ndi_dlattr != (char *)0x0 &&
                 (BVar2 = NHTTP_AddPostDataAscii(req, "attr1",DWCi_Ndi_dlattr[0]), BVar2 == 0)) ||
                ((DWCi_Ndi_isExistApinfo != (char *)0x0 &&
@@ -252,6 +281,7 @@ static int setupHttp(tagDWCi_Ndi_HTTPREQ **param_1,NHTTPReq **param_2,char *post
                  ((DWCi_Ndi_isExistApinfo != (char *)0x0 &&
                   (BVar2 = NHTTP_AddPostDataAscii(req, "apinfo",DWCi_Ndi_strApinfo),
                   BVar2 == 0)))))) {
+#endif
             freeHttp(httpReq,req);
             DWCi_Ndi_error = 1;
             iVar1 = 0;
